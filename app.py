@@ -1,96 +1,109 @@
-import os
-import sqlite3
+                try:
+                    conexao.execute(
+                        "INSERT INTO setores (nome) VALUES (?)",
+                        (nome,)
+                    )
 
-from contextlib import closing
-from datetime import datetime
-from functools import wraps
-from pathlib import Path
+                    conexao.commit()
+                    sucesso = "Setor cadastrado com sucesso."
 
-from flask import (
-    Flask,
-    abort,
-    redirect,
-    render_template,
-    request,
-    session,
-    url_for
+                except sqlite3.IntegrityError:
+                    conexao.rollback()
+                    erro = "Este setor ja esta cadastrado."
+
+    return render_template(
+        "setores.html",
+        setores=listar_setores(),
+        erro=erro,
+        sucesso=sucesso
+    )
+
+
+# ==================================================
+# ADMINISTRACAO DE RESPONSAVEIS
+# ==================================================
+
+@app.route(
+    "/admin/responsaveis",
+    methods=["GET", "POST"]
 )
+@admin_obrigatorio
+def cadastrar_responsavel():
+    erro = None
+    sucesso = None
 
-from werkzeug.security import check_password_hash
+    if request.method == "POST":
+        nome = request.form.get("nome", "").strip()
 
+        id_setor = request.form.get(
+            "id_setor", ""
+        ).strip()
 
-# ==================================================
-# CONFIGURACAO
-# ==================================================
+        if not nome:
+            erro = "Informe o nome do responsavel."
 
-BASE_DIR = Path(__file__).resolve().parent
-BANCO = BASE_DIR / "inventario.db"
+        elif len(nome) > 150:
+            erro = "O nome deve ter ate 150 caracteres."
 
-app = Flask(__name__)
+        elif not id_setor.isdigit():
+            erro = "Selecione um setor valido."
 
-app.secret_key = os.environ.get("SECRET_KEY")
+        else:
+            setor = buscar_um(
+                """
+                SELECT id_setor, nome
+                FROM setores
+                WHERE id_setor = ?
+                """,
+                (int(id_setor),)
+            )
 
-if not app.secret_key:
-    raise RuntimeError(
-        "Configure a variavel de ambiente SECRET_KEY."
+            if not setor:
+                erro = "O setor selecionado nao existe."
+
+            else:
+                with closing(conectar_banco()) as conexao:
+                    try:
+                        conexao.execute(
+                            """
+                            INSERT INTO responsaveis (
+                                nome,
+                                setor,
+                                id_setor
+                            )
+                            VALUES (?, ?, ?)
+                            """,
+                            (
+                                nome,
+                                setor["nome"],
+                                setor["id_setor"]
+                            )
+                        )
+
+                        conexao.commit()
+                        sucesso = (
+                            "Responsavel cadastrado com sucesso."
+                        )
+
+                    except sqlite3.IntegrityError:
+                        conexao.rollback()
+                        erro = (
+                            "Nao foi possivel cadastrar "
+                            "o responsavel."
+                        )
+
+    return render_template(
+        "responsaveis.html",
+        setores=listar_setores(),
+        responsaveis=listar_responsaveis(),
+        erro=erro,
+        sucesso=sucesso
     )
 
-app.config.update(
-    SESSION_COOKIE_HTTPONLY=True,
-    SESSION_COOKIE_SAMESITE="Lax"
-)
-
 
 # ==================================================
-# BANCO DE DADOS
+# INICIALIZACAO
 # ==================================================
 
-def conectar_banco():
-    conexao = sqlite3.connect(BANCO)
-    conexao.row_factory = sqlite3.Row
-    conexao.execute("PRAGMA foreign_keys = ON")
-    return conexao
-
-
-def buscar_todos(sql, parametros=()):
-    with closing(conectar_banco()) as conexao:
-        return conexao.execute(
-            sql, parametros
-        ).fetchall()
-
-
-def buscar_um(sql, parametros=()):
-    with closing(conectar_banco()) as conexao:
-        return conexao.execute(
-            sql, parametros
-        ).fetchone()
-
-
-def listar_setores():
-    return buscar_todos(
-        "SELECT id_setor, nome FROM setores ORDER BY nome"
-    )
-
-
-def listar_responsaveis():
-    return buscar_todos(
-        """
-        SELECT
-            r.id_responsavel,
-            r.nome,
-            COALESCE(s.nome, r.setor) AS setor
-        FROM responsaveis r
-        LEFT JOIN setores s
-            ON s.id_setor = r.id_setor
-        ORDER BY r.nome
-        """
-    )
-
-
-# ==================================================
-# AUTENTICACAO E PERMISSOES
-# ==================================================
-
-def login_obrigatorio(funcao):
-    @wraps(funcao)
-    def verificar(*args, **kwargs):
+if __name__ == "__main__":
+    app.run(debug=True)
