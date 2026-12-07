@@ -3,16 +3,252 @@
 
 {% block conteudo %}
 
-<section class="pagina-inicial">
+<section class="dashboard">
 
-    <h1>Bem-vindo ao Inventário de TI</h1>
+    <!-- CABECALHO -->
 
-    <p>Sistema iniciado com sucesso.</p>
+    <header class="dashboard-cabecalho">
 
-    <p>
-        Utilize o menu superior para acessar
-        as funcionalidades disponíveis.
-    </p>
+        <h1>Inventário de TI</h1>
+
+        <p>
+            Painel de acompanhamento e gestão
+            dos equipamentos de tecnologia.
+        </p>
+
+    </header>
+
+
+    <!-- INDICADORES GERENCIAIS -->
+
+    <section class="dashboard-indicadores"
+             aria-label="Indicadores gerenciais">
+
+        <article class="dashboard-card">
+
+            <h2>Equipamentos cadastrados</h2>
+
+            <strong class="dashboard-numero">
+                {{ indicadores.total_equipamentos }}
+            </strong>
+
+            <p>Total de equipamentos no inventário</p>
+
+        </article>
+
+
+        <article class="dashboard-card">
+
+            <h2>Setores cadastrados</h2>
+
+            <strong class="dashboard-numero">
+                {{ indicadores.total_setores }}
+            </strong>
+
+            <p>Setores registrados no sistema</p>
+
+        </article>
+
+
+        <article class="dashboard-card">
+
+            <h2>Responsáveis cadastrados</h2>
+
+            <strong class="dashboard-numero">
+                {{ indicadores.total_responsaveis }}
+            </strong>
+
+            <p>Colaboradores registrados</p>
+
+        </article>
+
+
+        <article class="dashboard-card dashboard-atencao">
+
+            <h2>Sem responsável</h2>
+
+            <strong class="dashboard-numero">
+                {{ indicadores.sem_responsavel }}
+            </strong>
+
+            <p>Equipamentos sem responsável vinculado</p>
+
+        </article>
+
+    </section>
+
+
+    <!-- GRAFICOS GERENCIAIS -->
+
+    <section class="dashboard-graficos"
+             aria-label="Distribuição dos equipamentos">
+
+
+        <!-- EQUIPAMENTOS POR SETOR -->
+
+        <article class="dashboard-painel">
+
+            <h2>Equipamentos por setor</h2>
+
+            {% if equipamentos_por_setor %}
+
+                {% for item in equipamentos_por_setor %}
+
+                    {% set percentual = (
+                        item.total /
+                        indicadores.total_equipamentos * 100
+                    ) if indicadores.total_equipamentos else 0 %}
+
+                    <div class="dashboard-grafico-item">
+
+                        <div class="dashboard-grafico-legenda">
+
+                            <span>{{ item.setor }}</span>
+
+                            <strong>
+                                {{ item.total }}
+                                ({{ "%.1f"|format(percentual) }}%)
+                            </strong>
+
+                        </div>
+
+                        <div class="dashboard-barra"
+                             aria-hidden="true">
+
+                            <div class="dashboard-barra-preenchimento"
+                                 style="width: {{ percentual }}%;">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="dashboard-sem-dados">
+                    Nenhum equipamento cadastrado.
+                </p>
+
+            {% endif %}
+
+        </article>
+
+
+        <!-- EQUIPAMENTOS POR TIPO -->
+
+        <article class="dashboard-painel">
+
+            <h2>Equipamentos por tipo</h2>
+
+            {% if equipamentos_por_tipo %}
+
+                {% for item in equipamentos_por_tipo %}
+
+                    {% set percentual = (
+                        item.total /
+                        indicadores.total_equipamentos * 100
+                    ) if indicadores.total_equipamentos else 0 %}
+
+                    <div class="dashboard-grafico-item">
+
+                        <div class="dashboard-grafico-legenda">
+
+                            <span>{{ item.tipo }}</span>
+
+                            <strong>
+                                {{ item.total }}
+                                ({{ "%.1f"|format(percentual) }}%)
+                            </strong>
+
+                        </div>
+
+                        <div class="dashboard-barra"
+                             aria-hidden="true">
+
+                            <div class="dashboard-barra-preenchimento"
+                                 style="width: {{ percentual }}%;">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="dashboard-sem-dados">
+                    Nenhum equipamento cadastrado.
+                </p>
+
+            {% endif %}
+
+        </article>
+
+    </section>
+
+
+    <!-- ACESSO RAPIDO -->
+
+    <section class="dashboard-painel dashboard-acesso">
+
+        <h2>Acesso rápido</h2>
+
+        <p>
+            Acesse as principais funcionalidades do sistema.
+        </p>
+
+        <div class="dashboard-acoes">
+
+            <a href="{{ url_for('cadastro') }}"
+               class="dashboard-botao">
+
+                Cadastrar equipamento
+
+            </a>
+
+            <a href="{{ url_for('consultar') }}"
+               class="dashboard-botao dashboard-botao-secundario">
+
+                Consultar equipamentos
+
+            </a>
+
+            {% if session.get("administrador") %}
+
+                <a href="{{ url_for('cadastrar_setor') }}"
+                   class="dashboard-botao dashboard-botao-secundario">
+
+                    Gerenciar setores
+
+                </a>
+
+                <a href="{{ url_for('cadastrar_responsavel') }}"
+                   class="dashboard-botao dashboard-botao-secundario">
+
+                    Gerenciar responsáveis
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <!-- RODAPE -->
+
+    <footer class="dashboard-rodape">
+
+        <p>
+            Indicadores atualizados automaticamente
+            a cada acesso ao painel.
+        </p>
+
+    </footer>
 
 </section>
 
