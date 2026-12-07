@@ -1,360 +1,123 @@
 
-/* ==================================================
-   DASHBOARD GERENCIAL
-   ================================================== */
+    .grade-formulario,
+    .filtros-equipamentos {
+        grid-template-columns: 1fr;
+    }
 
-.dashboard {
-    display: flex;
-    flex-direction: column;
-    gap: 26px;
-    width: 100%;
+    .campo-largura-total {
+        grid-column: auto;
+    }
+
+    .cabecalho-tabela {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cartao-login {
+        padding: 28px 22px;
+    }
 }
 
 
-/* CABECALHO DO DASHBOARD */
-
-.dashboard-cabecalho {
-    margin-bottom: 4px;
-}
-
-.dashboard-cabecalho h1 {
-    margin: 0 0 10px;
-    font-size: 29px;
-    font-weight: 600;
-    color: var(--cor-texto);
-}
-
-.dashboard-cabecalho p {
-    margin: 0;
-    color: var(--cor-texto-secundario);
-    font-size: 15px;
-    line-height: 1.6;
-}
-
-
-/* INDICADORES GERENCIAIS */
-
-.dashboard-indicadores {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.dashboard-card {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 175px;
-    padding: 24px;
-    border: 1px solid var(--cor-borda);
-    border-top: 4px solid var(--cor-primaria);
-    border-radius: 10px;
-    background: var(--cor-superficie);
-    box-shadow: var(--sombra-painel);
-}
-
-.dashboard-card h2 {
-    margin: 0 0 18px;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.5;
-    color: var(--cor-texto);
-}
-
-.dashboard-numero {
-    display: block;
-    margin-bottom: 12px;
-    color: var(--cor-primaria);
-    font-size: 38px;
-    font-weight: 700;
-    line-height: 1.1;
-    font-variant-numeric: tabular-nums;
-}
-
-.dashboard-card p {
-    margin: auto 0 0;
-    color: var(--cor-texto-secundario);
-    font-size: 12px;
-    line-height: 1.5;
-}
-
-.dashboard-atencao {
-    border-top-color: #b7791f;
-}
-
-.dashboard-atencao .dashboard-numero {
-    color: #946014;
-}
-
-
-/* PAINEIS E GRAFICOS */
-
-.dashboard-graficos {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-    align-items: stretch;
-}
-
-.dashboard-painel {
-    min-width: 0;
-    padding: 28px;
-    border: 1px solid var(--cor-borda);
-    border-radius: 10px;
-    background: var(--cor-superficie);
-    box-shadow: var(--sombra-painel);
-}
-
-.dashboard-painel h2 {
-    margin: 0 0 26px;
-    font-size: 18px;
-    font-weight: 600;
-    color: var(--cor-texto);
-}
-
-.dashboard-grafico-item {
-    margin-bottom: 23px;
-}
-
-.dashboard-grafico-item:last-child {
-    margin-bottom: 0;
-}
-
-.dashboard-grafico-legenda {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 9px;
-    color: var(--cor-texto);
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-.dashboard-grafico-legenda span {
-    min-width: 0;
-    overflow-wrap: anywhere;
-}
-
-.dashboard-grafico-legenda strong {
+/* BOTAO DE ACESSIBILIDADE */
+.botao-contraste {
     flex-shrink: 0;
-    font-size: 13px;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-}
-
-.dashboard-barra {
-    width: 100%;
-    height: 12px;
-    overflow: hidden;
-    border-radius: 5px;
-    background: var(--cor-fundo);
-}
-
-.dashboard-barra-preenchimento {
-    height: 100%;
-    max-width: 100%;
-    border-radius: 5px;
-    background: var(--cor-primaria);
-}
-
-.dashboard-sem-dados {
-    margin: 0;
-    padding: 25px 10px;
-    color: var(--cor-texto-secundario);
-    font-size: 14px;
-    text-align: center;
-    line-height: 1.6;
-}
-
-
-/* ACESSO RAPIDO */
-
-.dashboard-acesso h2 {
-    margin-bottom: 10px;
-}
-
-.dashboard-acesso > p {
-    margin: 0 0 24px;
-    color: var(--cor-texto-secundario);
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.dashboard-acoes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.dashboard-botao {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     min-height: 44px;
-    padding: 12px 20px;
-    border: 1px solid var(--cor-primaria);
+    padding: 9px 14px;
+    border: 2px solid var(--cor-primaria);
     border-radius: 6px;
-    background: var(--cor-primaria);
-    color: #ffffff;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.4;
-    text-align: center;
-    text-decoration: none;
-    transition: background-color 0.15s ease;
-}
-
-.dashboard-botao:hover {
-    border-color: var(--cor-primaria-hover);
-    background: var(--cor-primaria-hover);
-}
-
-.dashboard-botao-secundario {
-    border-color: var(--cor-borda-campo);
     background: var(--cor-superficie);
-    color: var(--cor-texto);
-    font-weight: 500;
-}
-
-.dashboard-botao-secundario:hover {
-    border-color: var(--cor-primaria);
-    background: var(--cor-fundo);
     color: var(--cor-primaria);
+    font-size: 14px;
+    font-weight: 700;
 }
+.botao-contraste:hover { background: var(--cor-fundo); }
 
-
-/* RODAPE DO DASHBOARD */
-
-.dashboard-rodape {
-    padding: 0 5px;
-    text-align: right;
+/* ALTO CONTRASTE: aplicado ao elemento html pelo base.html */
+html.alto-contraste {
+    --cor-primaria: #ffeb3b;
+    --cor-primaria-hover: #fff59d;
+    --cor-fundo: #000000;
+    --cor-superficie: #101010;
+    --cor-texto: #ffffff;
+    --cor-texto-secundario: #f1f1f1;
+    --cor-borda: #ffffff;
+    --cor-borda-campo: #ffffff;
+    --sombra-painel: none;
+    color-scheme: dark;
 }
-
-.dashboard-rodape p {
-    margin: 0;
-    color: var(--cor-texto-secundario);
-    font-size: 12px;
-    line-height: 1.5;
-}
-
-
-/* ==================================================
-   ACESSIBILIDADE DO DASHBOARD
-   ================================================== */
-
-html.alto-contraste .dashboard-card,
-html.alto-contraste .dashboard-painel {
+html.alto-contraste body,
+html.alto-contraste .cabecalho,
+html.alto-contraste .painel-formulario,
+html.alto-contraste .painel-tabela,
+html.alto-contraste .cartao-login,
+html.alto-contraste .submenu {
     background: var(--cor-superficie);
     color: var(--cor-texto);
     border-color: var(--cor-borda);
     box-shadow: none;
 }
-
-html.alto-contraste .dashboard-card {
-    border-top-color: var(--cor-primaria);
-}
-
-html.alto-contraste .dashboard-numero,
-html.alto-contraste .dashboard-atencao .dashboard-numero {
-    color: var(--cor-primaria);
-}
-
-html.alto-contraste .dashboard-barra {
-    background: #333333;
-    border: 1px solid #ffffff;
-}
-
-html.alto-contraste .dashboard-barra-preenchimento {
+html.alto-contraste body { background: var(--cor-fundo); }
+html.alto-contraste .marca-valor {
     background: var(--cor-primaria);
+    color: #000;
 }
-
-html.alto-contraste .dashboard-botao {
-    background: var(--cor-primaria);
-    border-color: var(--cor-primaria);
-    color: #000000;
+html.alto-contraste .menu-principal > a,
+html.alto-contraste .menu-botao,
+html.alto-contraste .submenu a,
+html.alto-contraste .campo label,
+html.alto-contraste .botao-sair,
+html.alto-contraste .botao-secundario,
+html.alto-contraste .tabela-rolagem th,
+html.alto-contraste .tabela-rolagem td {
+    color: var(--cor-texto);
 }
-
-html.alto-contraste .dashboard-botao:hover {
-    background: var(--cor-primaria-hover);
-    color: #000000;
-}
-
-html.alto-contraste .dashboard-botao-secundario {
-    background: #000000;
-    border: 2px solid #ffffff;
-    color: #ffffff;
-}
-
-html.alto-contraste .dashboard-botao-secundario:hover {
+html.alto-contraste .menu-principal > a:hover,
+html.alto-contraste .menu-botao:hover,
+html.alto-contraste .menu-grupo.aberto .menu-botao,
+html.alto-contraste .submenu a:hover,
+html.alto-contraste .submenu a:focus-visible,
+html.alto-contraste .tabela-rolagem tbody tr:hover td {
     background: #292929;
-    border-color: var(--cor-primaria);
     color: var(--cor-primaria);
 }
-
-
-/* ==================================================
-   RESPONSIVIDADE DO DASHBOARD
-   ================================================== */
-
-@media (max-width: 1050px) {
-
-    .dashboard-indicadores {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
+html.alto-contraste .campo input,
+html.alto-contraste .campo select,
+html.alto-contraste .campo textarea,
+html.alto-contraste .botao-sair,
+html.alto-contraste .botao-secundario {
+    background: #000;
+    color: #fff;
+    border: 2px solid #fff;
 }
-
-@media (max-width: 750px) {
-
-    .dashboard-graficos {
-        grid-template-columns: 1fr;
-    }
-
-    .dashboard-painel {
-        padding: 22px;
-    }
-
+html.alto-contraste .campo input::placeholder,
+html.alto-contraste .campo textarea::placeholder { color: #ddd; opacity: 1; }
+html.alto-contraste .botao-primario,
+html.alto-contraste .botao-contraste {
+    background: var(--cor-primaria);
+    color: #000;
+    border: 2px solid var(--cor-primaria);
 }
-
-@media (max-width: 500px) {
-
-    .dashboard {
-        gap: 20px;
-    }
-
-    .dashboard-cabecalho h1 {
-        font-size: 24px;
-    }
-
-    .dashboard-indicadores {
-        grid-template-columns: 1fr;
-        gap: 14px;
-    }
-
-    .dashboard-card {
-        min-height: 145px;
-        padding: 20px;
-    }
-
-    .dashboard-numero {
-        font-size: 32px;
-    }
-
-    .dashboard-painel {
-        padding: 20px;
-    }
-
-    .dashboard-acoes {
-        flex-direction: column;
-    }
-
-    .dashboard-botao {
-        width: 100%;
-    }
-
-    .dashboard-rodape {
-        text-align: center;
-    }
-
+html.alto-contraste .botao-primario:hover,
+html.alto-contraste .botao-contraste:hover {
+    background: var(--cor-primaria-hover);
+    color: #000;
+}
+html.alto-contraste .tabela-rolagem th { background: #222; }
+html.alto-contraste .tabela-rolagem th,
+html.alto-contraste .tabela-rolagem td { border-bottom: 1px solid #fff; }
+html.alto-contraste .link-editar { color: var(--cor-primaria); text-decoration: underline; }
+html.alto-contraste .mensagem-erro,
+html.alto-contraste .mensagem-sucesso {
+    background: #111;
+    color: #fff;
+    border: 2px solid #fff;
+}
+html.alto-contraste :is(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid #ffeb3b;
+    outline-offset: 3px;
+}
+@media (max-width: 950px) {
+    .botao-contraste { margin-left: auto; }
+    .formulario-sair { margin-left: 0; }
 }
